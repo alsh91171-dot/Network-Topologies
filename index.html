@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Topology Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Network Topology Explorer</h1>
+      <p>Switch topologies, send data packets, and cut cables or crash nodes to see how each network reacts.</p>
+    </header>
+
+    <main class="layout">
+      <section class="controls">
+        <h2>1. Choose Topology</h2>
+        <div class="btn-group" id="topology-buttons">
+          <button data-type="star" class="active">Star</button>
+          <button data-type="bus">Bus</button>
+          <button data-type="ring">Ring</button>
+          <button data-type="mesh">Mesh</button>
+        </div>
+
+        <h2>2. Pick a Tool</h2>
+        <div class="btn-group" id="tool-buttons">
+          <button data-tool="send" class="active">Send Packet</button>
+          <button data-tool="cut">Cut Cable</button>
+          <button data-tool="crash">Crash / Fix Node</button>
+          <button data-tool="drag">Drag Nodes</button>
+        </div>
+
+        <button id="reset-btn" class="reset-btn">Reset Network</button>
+
+        <div class="stats-card">
+          <h2>Live Stats</h2>
+          <div class="stat-row">
+            <span>Active Cables:</span>
+            <strong id="stat-cables">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Working Nodes:</span>
+            <strong id="stat-nodes">0 / 0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Network Health:</span>
+            <strong id="stat-health">100%</strong>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2 id="info-title">Star Topology</h2>
+          <p id="info-desc">All devices connect to a central hub. Easy to manage, and cutting one device's cable won't break the rest—but if the hub crashes, the whole network goes down.</p>
+          <p class="status-msg" id="status-msg">Tip: Click a node, then click another node to send a glowing packet.</p>
+        </div>
+      </section>
+
+      <section class="canvas-wrap">
+        <svg id="network-svg" viewBox="0 0 700 480"></svg>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
